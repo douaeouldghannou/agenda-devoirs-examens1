@@ -1,9 +1,23 @@
 import streamlit as st
+from donnees import CLASSE, lire
 
-st.title("Agenda des devoirs et examens")
-st.write("Application en construction.")
+st.set_page_config(page_title="Agenda", page_icon="📅")
+st.title(f"Agenda de la classe {CLASSE}")
 
-if "mot_de_passe_delegue" in st.secrets:
-    st.success("Le secret est bien configuré.")
+modules = lire("modules")
+echeances = lire("echeances")
+
+choix = st.selectbox(
+    "Module", ["Tous les modules"] + sorted(modules["module"].tolist())
+)
+if choix != "Tous les modules":
+    echeances = echeances[echeances["module"] == choix]
+
+echeances = echeances.sort_values("date")
+
+if echeances.empty:
+    st.info("Aucune échéance pour le moment.")
 else:
-    st.error("Le secret est introuvable.")
+    st.dataframe(
+        echeances[["date", "module", "type", "description"]], hide_index=True
+    )
