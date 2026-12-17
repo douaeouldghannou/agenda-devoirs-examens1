@@ -1,30 +1,28 @@
 """SCRUM-26 : contrôles du formulaire de publication (champs obligatoires)."""
-from datetime import date, time
+from datetime import date
 from typing import Optional
-
-CHAMPS_OBLIGATOIRES = ("intitulé", "module", "type", "date", "heure")
 
 
 def valider_publication(
-    titre: Optional[str],
     module: Optional[str],
     type_eval: Optional[str],
     date_eval: Optional[date],
-    heure_eval: Optional[time],
     aujourd_hui: Optional[date] = None,
 ) -> list[str]:
-    """Renvoie la liste des messages d'erreur ; une liste vide = publication valide."""
+    """Renvoie la liste des messages d'erreur ; une liste vide = publication valide.
+
+    Champs obligatoires : module, type, date. La description est facultative.
+    """
     aujourd_hui = aujourd_hui or date.today()
     erreurs = []
 
-    valeurs = {
-        "intitulé": (titre or "").strip(),
-        "module": module,
-        "type": type_eval,
-        "date": date_eval,
-        "heure": heure_eval,
-    }
-    manquants = [nom for nom in CHAMPS_OBLIGATOIRES if not valeurs[nom]]
+    manquants = []
+    if not module:
+        manquants.append("module")
+    if not type_eval:
+        manquants.append("type")
+    if not date_eval:
+        manquants.append("date")
     if manquants:
         erreurs.append("Champ obligatoire manquant : " + ", ".join(manquants) + ".")
 
