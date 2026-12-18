@@ -1,14 +1,16 @@
+
 import gspread
 import pandas as pd
 import streamlit as st
 from google.oauth2.service_account import Credentials
 
-CLASSE = "MGSI3"  # nom de la classe
+CLASSE = "MGSI3"
 
 COLONNES = {
     "modules": ["classe", "module"],
     "echeances": ["classe", "module", "type", "date", "description"],
 }
+
 SCOPES = [
     "https://www.googleapis.com/auth/spreadsheets",
     "https://www.googleapis.com/auth/drive",
@@ -18,7 +20,8 @@ SCOPES = [
 @st.cache_resource
 def _classeur():
     identifiants = Credentials.from_service_account_info(
-        dict(st.secrets["gcp_service_account"]), scopes=SCOPES
+        dict(st.secrets["gcp_service_account"]),
+        scopes=SCOPES
     )
     client = gspread.authorize(identifiants)
     return client.open(st.secrets["nom_google_sheet"])
@@ -32,3 +35,27 @@ def lire(onglet):
 
 def ajouter(onglet, ligne):
     _classeur().worksheet(onglet).append_row(ligne)
+
+
+def modifier_module(ancien_nom, nouveau_nom):
+    feuille = _classeur().worksheet("modules")
+    lignes = feuille.get_all_records()
+
+    for i, ligne in enumerate(lignes, start=2):
+        if ligne["classe"] == CLASSE and ligne["module"] == ancien_nom:
+            feuille.update_cell(i, 2, nouveau_nom)
+            return True
+
+    return False
+
+
+def supprimer_module(nom_module):
+    feuille = _classeur().worksheet("modules")
+    lignes = feuille.get_all_records()
+
+    for i, ligne in enumerate(lignes, start=2):
+        if ligne["classe"] == CLASSE and ligne["module"] == nom_module:
+            feuille.delete_rows(i)
+            return True
+
+    return False
