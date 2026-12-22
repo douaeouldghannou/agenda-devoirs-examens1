@@ -6,6 +6,7 @@ import streamlit as st
 from donnees import lire
 from agenda import echeances_a_venir
 from filtrage import filtrer_par_module
+from classe_publique import classe_du_lien
 
 st.set_page_config(
     page_title="Filtrage — ClassPlanner",
