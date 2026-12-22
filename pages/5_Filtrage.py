@@ -12,18 +12,19 @@ st.set_page_config(
     page_title="Filtrage — ClassPlanner",
     page_icon="🔎"
 )
+classe = classe_du_lien()
 
 st.title("🔎 Filtrage des échéances par module")
 
 # Récupération de tous les modules depuis Google Sheets
-modules_df = lire("modules")
+modules_df = lire("modules", classe)
 
 modules = sorted(
     modules_df["module"].dropna().unique().tolist()
 )
 
 # Récupération des échéances à venir
-echeances = echeances_a_venir(lire("echeances"))
+echeances = echeances_a_venir(lire("echeances", classe))
 
 if not modules:
     st.info("Aucun module disponible.")
