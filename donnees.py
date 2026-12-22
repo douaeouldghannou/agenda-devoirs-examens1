@@ -27,12 +27,17 @@ def _classeur():
     return client.open(st.secrets["nom_google_sheet"])
 
 
-def lire(onglet):
+def lire(onglet, classe=CLASSE):
     lignes = _classeur().worksheet(onglet).get_all_records()
     df = pd.DataFrame(lignes, columns=COLONNES[onglet])
-    return df[df["classe"] == CLASSE]
+    return df[df["classe"].astype(str) == str(classe)]
 
-
+@st.cache_data(ttl=60)
+def classes_existantes():
+    lignes = _classeur().worksheet("modules").get_all_records()
+    df = pd.DataFrame(lignes, columns=COLONNES["modules"])
+    return sorted(df["classe"].astype(str).unique())
+    
 def ajouter(onglet, ligne):
     _classeur().worksheet(onglet).append_row(ligne)
 
