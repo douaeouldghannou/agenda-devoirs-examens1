@@ -1,5 +1,5 @@
-
 import streamlit as st
+from classe_publique import classe_du_lien
 
 st.set_page_config(
     page_title="ClassPlanner",
@@ -7,8 +7,10 @@ st.set_page_config(
     layout="wide"
 )
 
+classe = classe_du_lien()
+
 st.title("📚 ClassPlanner")
-st.subheader("Agenda des devoirs et examens")
+st.subheader(f"Agenda des devoirs et examens de la classe {classe}")
 
 st.write(
     "Bienvenue sur ClassPlanner, "
@@ -17,12 +19,7 @@ st.write(
 
 st.divider()
 
-if "mot_de_passe_delegue" in st.secrets:
-    st.success("Le secret est bien configuré.")
-else:
-    st.error("Le secret est introuvable.")
-
 st.info(
-    "Utilisez le menu de navigation pour accéder "
-    "aux différentes fonctionnalités de l'application."
+    "Utilisez le menu de navigation pour consulter l'agenda "
+    "et filtrer les échéances par module."
 )
