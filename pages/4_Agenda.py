@@ -2,7 +2,8 @@
 import streamlit as st
 
 from agenda import echeances_a_venir   # tri et filtre (SCRUM-11)
-from donnees import lire               # fichier Google Sheets de l'équipe
+from donnees import lire   # fichier Google Sheets de l'équipe
+from classe_publique import classe_du_lien
 
 st.set_page_config(page_title="Agenda — ClassPlanner", page_icon="📅")
 
