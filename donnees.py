@@ -64,3 +64,22 @@ def supprimer_module(nom_module):
             return True
 
     return False
+def lister_echeances_avec_ligne(classe=CLASSE):
+    """Retourne les échéances d'une classe, avec leur numéro de ligne dans le Sheet."""
+    valeurs = _classeur().worksheet("echeances").get_all_values()
+    resultat = []
+    for numero, ligne in enumerate(valeurs[1:], start=2):
+        ligne = (ligne + [""] * 5)[:5]
+        if ligne[0] == str(classe):
+            resultat.append({"ligne": numero, "valeurs": ligne})
+    return resultat
+
+
+def supprimer_echeance(numero_ligne, valeurs_attendues):
+    """Supprime la ligne seulement si son contenu est celui attendu."""
+    feuille = _classeur().worksheet("echeances")
+    actuel = (feuille.row_values(numero_ligne) + [""] * 5)[:5]
+    if actuel != list(valeurs_attendues):
+        return False
+    feuille.delete_rows(numero_ligne)
+    return True    
