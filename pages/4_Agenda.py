@@ -1,8 +1,9 @@
-"""SCRUM-11 : liste des échéances à venir, triées par date (page étudiant)."""
+"""Affiche les échéances à venir et leur détail dans l’agenda étudiant."""
+import pandas as pd
 import streamlit as st
 
-from agenda import echeances_a_venir   # tri et filtre (SCRUM-11)
-from donnees import lire   # fichier Google Sheets de l'équipe
+from agenda import echeances_a_venir
+from donnees import lire
 from classe_publique import classe_du_lien
 
 st.set_page_config(page_title="Agenda — ClassPlanner", page_icon="📅")
@@ -19,5 +20,14 @@ else:
         with st.container(border=True):
             st.markdown(f"**{e.date:%d/%m/%Y}** · {e.type}")
             st.markdown(f"#### {e.module}")
-            if e.description:
-                st.write(e.description)
+
+            with st.expander("Voir le détail"):
+                st.write("**Module**", e.module)
+                st.write("**Type**", e.type)
+                st.write("**Date**", f"{e.date:%d/%m/%Y}")
+
+                st.markdown("**Consigne**")
+                if pd.notna(e.description) and str(e.description).strip():
+                    st.text(str(e.description))
+                else:
+                    st.info("Aucune consigne renseignée.")
