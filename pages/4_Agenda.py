@@ -1,4 +1,5 @@
-"""Affiche les échéances à venir et leur détail dans l’agenda étudiant."""
+
+"""Affiche les échéances à venir et permet de filtrer par type."""
 import pandas as pd
 import streamlit as st
 
@@ -13,8 +14,21 @@ st.title("📅 Échéances à venir")
 
 a_venir = echeances_a_venir(lire("echeances", classe))
 
+# Filtrage par type
+type_choisi = st.selectbox(
+    "Filtrer par type",
+    ["Tous", "Devoir", "Examen"]
+)
+
+if type_choisi != "Tous":
+    a_venir = a_venir[
+        a_venir["type"].astype(str).str.strip().str.lower()
+        == type_choisi.lower()
+    ]
+
+# Affichage des échéances
 if a_venir.empty:
-    st.info("Aucune échéance à venir")
+    st.info("Aucune échéance ne correspond à ce filtre.")
 else:
     for e in a_venir.itertuples():
         with st.container(border=True):
